@@ -26,8 +26,12 @@ def main() -> None:
     assert ENTRY.strip(), "entry must not be only whitespace"
     assert ENTRY == ENTRY.strip(), "entry must not have leading/trailing whitespace"
 
+    # The grader reads the output as a different user, so keep the
+    # directory and file world-readable regardless of the caller's umask.
+    os.umask(0o022)
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     output_dir.mkdir(parents=True, exist_ok=True)
+    output_dir.chmod(0o755)
     output_path = output_dir / "entry.txt"
     output_path.write_text(ENTRY + "\n", encoding="utf-8")
     output_path.chmod(0o644)
